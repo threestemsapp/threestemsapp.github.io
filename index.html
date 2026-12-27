@@ -1,4 +1,124 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Three Stems</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font:18px -apple-system,system-ui,sans-serif;color:#111;background:#fff}</style></head>
-<body><p>Three Stems. Opening soon.</p></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three Stems: ikebana practice on your iPhone</title>
+<meta name="description" content="Three Stems is an iPhone app for ikebana, Japanese flower arranging. Put three stems in a bowl, and a made-up teacher who is hard to please tells you what she thinks and the one thing to fix.">
+<link rel="canonical" href="https://threestemsapp.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Three Stems: ikebana practice on your iPhone">
+<meta property="og:description" content="Put three stems in a bowl, and a made-up teacher who is hard to please tells you what she thinks and the one thing to fix.">
+<meta property="og:url" content="https://threestemsapp.github.io/">
+<meta property="og:image" content="https://threestemsapp.github.io/images/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- After the app has an Apple ID, remove the comment marks and put the number in:
+<meta name="apple-itunes-app" content="app-id=APP_ID">
+-->
+<link rel="stylesheet" href="styles.css">
+<!-- Visit counts (js/analytics.js) are not in this draft. See README.txt, "Measurement". -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Three Stems",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "iOS",
+  "description": "An iPhone app for ikebana, Japanese flower arranging. Put three stems in a bowl, and a made-up teacher who is hard to please tells you what she thinks and the one thing to fix.",
+  "url": "https://threestemsapp.github.io/"
+}
+</script>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="name" href="./">Three Stems</a>
+    <nav>
+      <a href="guides/">Guides</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Your flowers will be judged</h1>
+        <p class="lead">Put three stems in a bowl. Rin Sensei, a made-up teacher who is hard to please, takes one look. "Left and right match. So does a coat hanger." Then she tells you the one thing to fix.</p>
+        <p>This is ikebana, Japanese flower arranging: a few stems, with open space around them. You need no flowers, no tools and no experience.</p>
+        <a class="store" id="store-hero" data-button="hero" aria-disabled="true">Coming to the App Store</a>
+        <p class="facts">For iPhone. No account. Works offline.</p>
+      </div>
+      <img src="images/hero-arrangement.jpg" width="900" height="1295"
+           alt="An arrangement made in the Three Stems app: a pine branch, plum blossom, a red camellia and a low camellia bud standing on a brass kenzan in a matte black bowl.">
+    </div>
+
+    <section id="how">
+      <h2>What you do in the app</h2>
+      <ul class="steps">
+        <li>
+          <h3>Make your first one</h3>
+          <p>A pale shape shows where each stem goes. Tap a stem to stand it in the bowl, cut it with the scissors, drag to lean it. After that, try it from memory or your own way.</p>
+        </li>
+        <li>
+          <h3>Hear about it</h3>
+          <p>She gives every arrangement one dry remark and one clear thing to change. She teases the flowers, never you. A small number shows how close you are to Rin's shape, the app's own practice form. It is not a score for beauty.</p>
+        </li>
+        <li>
+          <h3>Come back for the dare</h3>
+          <p>One small rule a day. Two cuts, no more. Leave the left side empty. Nothing may stand straight.</p>
+        </li>
+        <li>
+          <h3>Learn in short lessons</h3>
+          <p>24 of them: what ikebana is, how to start with a mug, why daffodils need a night alone, and what to say in a first class.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="about">
+      <h2>About Three Stems</h2>
+      <p class="note">The name comes from the three main stems, one tall, one middle and one short, that many ikebana forms are built on. The app uses one practice form of its own as a starting point. It is not affiliated with any ikebana school, Rin Sensei is not a real person, and the app does not replace a teacher. If it makes you want to pick up real branches and find a class near you, it has done its job.</p>
+      <p class="note">The flowers, branches and bowl are computer-generated images, not photographs.</p>
+    </section>
+
+    <section id="support">
+      <h2>Support</h2>
+      <p class="note">Questions, a problem, or a correction to something we wrote about ikebana: write to <a href="mailto:threestems.app@gmail.com">threestems.app@gmail.com</a>. Common questions are answered on the <a href="support.html">support sheet</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <a href="guides/">Guides</a>
+    <a href="support.html">Support</a>
+    <a href="privacy.html">Privacy policy</a>
+  </footer>
+</div>
+
+<script>
+// Fill these two on the day the app is public, not before (until then the store link leads nowhere).
+// The number is in growth/site/README.txt.
+//   APP_ID          the app's Apple ID, digits only
+//   PROVIDER_TOKEN  the pt value from an App Store Connect campaign link
+// While APP_ID is empty the button says "Coming to the App Store" and does nothing.
+// A visitor who arrives with ?ct=name (a tagged link from a video or a post)
+// has that tag passed on to the App Store link, so App Store Connect credits
+// the download to it. Same idea as GosyuinMap's site.
+(function () {
+  var APP_ID = "";
+  var PROVIDER_TOKEN = "";
+  if (!APP_ID) return;
+  var ct = new URLSearchParams(location.search).get("ct") || "";
+  if (!/^[a-z0-9_]{1,30}$/.test(ct)) ct = "site";
+  var url = "https://apps.apple.com/app/id" + APP_ID + "?mt=8&ct=" + ct +
+            (PROVIDER_TOKEN ? "&pt=" + PROVIDER_TOKEN : "");
+  var links = document.querySelectorAll("a.store");
+  for (var i = 0; i < links.length; i++) {
+    links[i].href = url;
+    links[i].removeAttribute("aria-disabled");
+    links[i].textContent = "Download on the App Store";
+  }
+})();
+</script>
+</body>
+</html>
