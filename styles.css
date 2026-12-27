@@ -1,0 +1,112 @@
+/* Three Stems site. One file, no web fonts, nothing loaded from other hosts.
+   Rules taken from design/quality-bar.md: white ground, the flowers are the
+   darkest and largest thing, system font, left aligned, few words, one strong
+   action per screen, tap targets of 44 px or more. */
+
+:root {
+  --ink: #16181a;
+  --soft: #5b6066;
+  --line: #e7e8ea;
+  --ground: #ffffff;
+  --action: #16181a;
+  --action-ink: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+a { color: inherit; text-underline-offset: 3px; }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+/* Top bar: the name and three plain links. */
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 64px;
+}
+.top .name { font-weight: 600; text-decoration: none; white-space: nowrap; }
+.top nav { white-space: nowrap; }
+.top nav a {
+  display: inline-block;
+  padding: 12px 0 12px 20px;
+  color: var(--soft);
+  text-decoration: none;
+}
+.top nav a:hover { color: var(--ink); }
+
+/* The first screen: words on the left, the arrangement on the right. */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 32px;
+  align-items: center;
+  min-height: calc(100vh - 64px);
+  padding-bottom: 32px;
+}
+.hero h1 {
+  margin: 0 0 16px;
+  font: 600 44px/1.1 -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  letter-spacing: -0.01em;
+}
+.hero p.lead { margin: 0 0 28px; font-size: 19px; color: var(--soft); max-width: 30em; }
+.hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: calc(100vh - 96px);
+  object-fit: contain;
+}
+
+.store {
+  display: inline-block;
+  min-height: 52px;
+  padding: 14px 24px;
+  border-radius: 26px;
+  background: var(--action);
+  color: var(--action-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.store[aria-disabled="true"] { background: #eef0f1; color: var(--soft); cursor: default; }
+.facts { margin: 20px 0 0; color: var(--soft); font-size: 15px; }
+
+/* Below the first screen. */
+section { padding: 56px 0; border-top: 1px solid var(--line); }
+section h2 { margin: 0 0 20px; font-size: 26px; line-height: 1.2; letter-spacing: -0.005em; }
+.steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 48px; margin: 0; padding: 0; list-style: none; }
+.steps h3 { margin: 0 0 6px; font-size: 18px; }
+.steps p { margin: 0; color: var(--soft); }
+.note { max-width: 40em; color: var(--soft); }
+
+footer { padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--soft); font-size: 15px; }
+footer a { margin-right: 20px; }
+
+/* Reading layout for the privacy policy, the support text and the guides. */
+.text { max-width: 44em; padding: 24px 0 64px; }
+.text h1 { font-size: 34px; line-height: 1.15; margin: 24px 0 8px; letter-spacing: -0.01em; }
+.text h2 { font-size: 22px; margin: 40px 0 10px; }
+.text h3 { font-size: 18px; margin: 28px 0 6px; }
+.text p, .text li { color: #2a2d30; }
+.text .meta { color: var(--soft); font-size: 15px; }
+.text ul { padding-left: 1.2em; }
+.text li { margin: 6px 0; }
+
+@media (max-width: 760px) {
+  .wrap { padding: 0 20px; }
+  .top nav a { padding-left: 14px; font-size: 16px; }
+  .hero { grid-template-columns: 1fr; min-height: 0; padding-top: 16px; gap: 20px; }
+  .hero h1 { font-size: 34px; }
+  .hero img { max-height: 62vh; }
+  .steps { grid-template-columns: 1fr; }
+  section { padding: 40px 0; }
+}
