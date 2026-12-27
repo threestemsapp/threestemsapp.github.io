@@ -15,6 +15,9 @@
 - [Start at home with a mug](https://threestemsapp.github.io/guides/start-ikebana-at-home.html): What to buy, what to skip, and a first arrangement in six steps.
 - [What is a kenzan?](https://threestemsapp.github.io/guides/kenzan-how-to-use.html): The heavy pin holder that makes the stems stand, and how to use it.
 - [Your first moribana](https://threestemsapp.github.io/guides/moribana.html): Ikebana in a shallow bowl, with lengths you can measure.
+- [New Year ikebana](https://threestemsapp.github.io/guides/new-year-ikebana.html): Pine first, and which day in December to put it out.
+- [Types of ikebana](https://threestemsapp.github.io/guides/types-of-ikebana.html): From towering formal styles to free style, told apart by the container.
+- [How long will it last?](https://threestemsapp.github.io/guides/how-long-ikebana-lasts.html): Which flowers hold up, and what to do with the water.
 
 ## More
 - [The app](https://threestemsapp.github.io/)

@@ -37,7 +37,7 @@ if (live) {
   if (article && own && isIos) {
     const bar = el("div", { class: "getbar bottom", role: "complementary", "aria-label": "Three Stems app" },
       el("img", { src: new URL("images/rin-peer.webp", root).href, alt: "", width: 46, height: 46 }),
-      el("div", {}, "Will your flowers pass?", el("small", {}, "Free iPhone app, no ads")),
+      el("div", {}, "Will your flowers pass?", el("small", {}, "Free, no ads")),
       el("a", { "data-td-button": "article_bar", href: own.href, "aria-label": "Get Three Stems on the App Store" }, "Get"));
     let close;
     bar.append(closeButton(() => { close(); document.body.style.paddingBottom = ""; }));
