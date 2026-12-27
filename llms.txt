@@ -14,6 +14,7 @@
 - [What is ikebana?](https://threestemsapp.github.io/guides/what-is-ikebana.html): What the word means, how to say it, and the ideas behind it.
 - [Start at home with a mug](https://threestemsapp.github.io/guides/start-ikebana-at-home.html): What to buy, what to skip, and a first arrangement in six steps.
 - [The three main stems](https://threestemsapp.github.io/guides/ikebana-rules-for-beginners.html): What each school calls them, how long to cut them, and why guides disagree.
+- [Flowers by season](https://threestemsapp.github.io/guides/ikebana-flowers-by-season.html): What two Japanese schools use, month by month, and what to keep from cats.
 - [What is a kenzan?](https://threestemsapp.github.io/guides/kenzan-how-to-use.html): The heavy pin holder that makes the stems stand, and how to use it.
 - [Your first moribana](https://threestemsapp.github.io/guides/moribana.html): Ikebana in a shallow bowl, with lengths you can measure.
 - [New Year ikebana](https://threestemsapp.github.io/guides/new-year-ikebana.html): Pine first, and which day in December to put it out.
