@@ -3,11 +3,20 @@
 // middle 42 right, short 28 left), and every remark is one the app really makes.
 // Lengths are fixed here; cutting is in the app.
 const W = 398, H = 540, OX = 143, OY = 446, SINK = 7.5;
-const NAME = { cherry: "cherry", open: "open tulip", half: "tulip" };
+const JA = document.documentElement.lang === "ja";
+const NAME = JA ? { cherry: "桜", open: "開いたチューリップ", half: "チューリップ" } : { cherry: "cherry", open: "open tulip", half: "tulip" };
 const LIMIT = { cherry: 45, open: 42, half: 42 };
 const AIM = { cherry: 10, open: 42, half: -28 };
 const OWN = { cherry: 0, open: 3, half: -4, fern: 6 };
-const SAY = {
+const SAY = JA ? {   // the app's own Japanese lines (content/ja/rin.txt), not translations of the ones below
+  mirrored: [["sigh", "左右がそっくり同じ。門松ならよかったのに。"], ["cheek", "きれいに二つ折りにできそうですね。"], ["peer", "真ん中に鏡でも立てたの？"], ["folded", "狛犬だって、片方は口を閉じていますよ。"]],
+  touching: [["stern", "{a}と{b}で、場所の取り合いです。"], ["cheek", "仲がいいのか悪いのか。とにかく近すぎます。"], ["folded", "べったりくっついて。見ているほうが暑苦しい。"], ["startled", "おしくらまんじゅうでも始めたの？"]],
+  upright: [["cheek", "「気をつけ」と号令でもかけたの？"], ["peer", "花ですか。つくしかと思いました。"], ["stern", "証明写真のように固いですね。"]],
+  oneWay: [["away", "全部そっちへ傾いて。強風注意報でも出ましたか。"], ["sigh", "何本いけても、向きは1つ。もったいない。"], ["cheek", "そろいもそろって同じ向き。誰か呼んだの？"]],
+  direction: [["doubt", "どちらを見ればいいのか、花も私も迷子です。"], ["peer", "どちらへお出かけ？　向きがばらばらです。"], ["cheek", "右だの左だの、話がまとまりませんね。"]],
+  almost: [["sigh", "惜しい。いちばんくやしい所です。"], ["doubt", "ほめようとして、やめました。"], ["away", "惜しい。あと一歩が、遠いんですよ。"], ["folded", "あと1か所で、小言がなくなります。"]],
+  perfect: [["tea", "言うことがありません。お茶がおいしい。"], ["stern", "くやしい。小言を用意していたのに。"], ["pleased", "これは片づけないで。私が眺めます。"]],
+} : {
   mirrored: [["sigh", "Left and right match. So does a coat hanger."], ["cheek", "Very even. Fold it and we have a napkin."], ["peer", "Is there a mirror in the middle of this bowl?"], ["folded", "It matches like a pair of socks. Flowers are not socks."]],
   touching: [["stern", "The {a} and the {b} want the same chair."], ["cheek", "I can hear those two arguing from here."], ["folded", "Too close. Even friends need some air between them."], ["startled", "Is this a hug? It looks painful."]],
   upright: [["cheek", "They stand like people in an elevator."], ["peer", "Flowers or soldiers? I cannot tell from here."], ["stern", "They look ready for a passport photo."]],
@@ -34,7 +43,7 @@ if (stage) {
     }
     if (LIMIT[s.id]) {
       s.el.setAttribute("aria-valuenow", Math.round(s.angle));
-      s.el.setAttribute("aria-valuetext", Math.abs(s.angle) < 3 ? "upright" : `leaning ${s.angle > 0 ? "right" : "left"} ${Math.abs(Math.round(s.angle))} degrees`);
+      s.el.setAttribute("aria-valuetext", JA ? (Math.abs(s.angle) < 3 ? "まっすぐ" : `${s.angle > 0 ? "右" : "左"}へ${Math.abs(Math.round(s.angle))}度`) : Math.abs(s.angle) < 3 ? "upright" : `leaning ${s.angle > 0 ? "right" : "left"} ${Math.abs(Math.round(s.angle))} degrees`);
     }
   }
   const by = (id) => stems.find((s) => s.id === id);
@@ -45,7 +54,7 @@ if (stage) {
     if (!wrong.length) return { key: "perfect" };
     const worst = wrong[0], d = AIM[worst.id] - worst.a, n = NAME[worst.id];
     const lower = worst.a * AIM[worst.id] > 0 && Math.abs(AIM[worst.id]) < Math.abs(worst.a);
-    const advice = lower ? `The ${n} leans too far. Bring it a little more upright.` : d > 0 ? `Lean the ${n} ${worst.a > 3 ? "further right" : "to the right"}.` : `Lean the ${n} ${worst.a < -3 ? "further left" : "to the left"}.`;
+    const advice = JA ? (lower ? `${n}が傾きすぎです。もう少し立ててみてください。` : `${n}を${d > 0 ? (worst.a > 3 ? "、もっと右" : "右") : worst.a < -3 ? "、もっと左" : "左"}へ傾けてみてください。`) : lower ? `The ${n} leans too far. Bring it a little more upright.` : d > 0 ? `Lean the ${n} ${worst.a > 3 ? "further right" : "to the right"}.` : `Lean the ${n} ${worst.a < -3 ? "further left" : "to the left"}.`;
     const gap = [[order[0], order[1]], [order[1], order[2]]].sort((p, q) => p[1].a - p[0].a - (q[1].a - q[0].a))[0];
     if (v.every((s) => Math.abs(s.a) < 13)) return { key: "upright", advice };
     if (gap[1].a - gap[0].a < 12) return { key: "touching", advice, a: NAME[gap[0].id], b: NAME[gap[1].id] };
@@ -58,7 +67,7 @@ if (stage) {
     const list = SAY[j.key]; turn[j.key] = j.key in turn ? turn[j.key] + 1 : j.key === last ? 1 : 0; last = j.key;
     const [mood, text] = list[turn[j.key] % list.length];
     face.src = face.src.replace(/rin-\w+/, "rin-" + mood); line.textContent = text.replace("{a}", j.a).replace("{b}", j.b);
-    fix.textContent = j.key === "perfect" ? "Nothing to fix. In the app, the next bunch is already waiting." : j.advice;
+    fix.textContent = j.key === "perfect" ? (JA ? "直すところはありません。アプリでは、次の花が待っています。" : "Nothing to fix. In the app, the next bunch is already waiting.") : j.advice;
     box.classList.remove("new"); void box.offsetWidth; box.classList.add("new");
     if (j.key === "perfect" && !solved) { solved = true; count("web.try_solved"); }
   }

@@ -26,4 +26,5 @@
 - [Support and common questions](https://threestemsapp.github.io/support.html)
 - [Press kit](https://threestemsapp.github.io/press.html)
 - [Privacy](https://threestemsapp.github.io/privacy.html)
+- [日本語](https://threestemsapp.github.io/ja/): the app and this site in Japanese
 - [App Store](https://apps.apple.com/app/apple-store/id6852286886?pt=128861493&ct=llms&mt=8)

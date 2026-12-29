@@ -8,6 +8,7 @@
 //              reported to swallow App Store links. If the store has not opened
 //              two seconds after a press, say how to get there.
 const ua = navigator.userAgent, live = document.documentElement.classList.contains("live");
+const JA = document.documentElement.lang === "ja";
 const isIos = /iPhone|iPod/.test(ua), isPhone = isIos || /Android/i.test(ua), root = new URL("../", import.meta.url);
 
 function el(tag, attrs, ...children) {
@@ -17,7 +18,7 @@ function el(tag, attrs, ...children) {
   return node;
 }
 function closeButton(onClose) {
-  const x = el("button", { type: "button", class: "close", "aria-label": "Close" }, "\u00d7");
+  const x = el("button", { type: "button", class: "close", "aria-label": JA ? "閉じる" : "Close" }, "\u00d7");
   x.addEventListener("click", onClose);
   return x;
 }
@@ -68,13 +69,13 @@ if (live && isIos && /Instagram|FBAN|FBAV|TikTok|musical_ly|Bytedance/i.test(ua)
 }
 function help(href) {
   if (document.querySelector(".help")) return;
-  const copy = el("button", { type: "button", class: "copy" }, "Copy the App Store link");
+  const copy = el("button", { type: "button", class: "copy" }, JA ? "App Storeのリンクをコピー" : "Copy the App Store link");
   copy.addEventListener("click", () => {
     const show = () => { copy.textContent = href; };
-    if (navigator.clipboard) navigator.clipboard.writeText(href).then(() => { copy.textContent = "Copied. Paste it in Safari"; }, show); else show();
+    if (navigator.clipboard) navigator.clipboard.writeText(href).then(() => { copy.textContent = JA ? "コピーしました。Safariに貼り付けてください" : "Copied. Paste it in Safari"; }, show); else show();
   });
-  const box = el("div", { class: "help", role: "alert" }, el("b", {}, "App Store didn't open?"),
-    el("p", {}, "This app's browser can block it. Open the menu in the corner (\u22ef), then choose the external browser or Safari."), copy);
+  const box = el("div", { class: "help", role: "alert" }, el("b", {}, JA ? "App Storeが開きませんか？" : "App Store didn't open?"),
+    el("p", {}, JA ? "InstagramやTikTokなどの中で開いた画面からは、App Storeを開けないことがあります。画面の隅のメニュー（\u22ef）から、外部ブラウザかSafariで開き直してください。" : "This app's browser can block it. Open the menu in the corner (\u22ef), then choose the external browser or Safari."), copy);
   box.append(closeButton(() => box.remove()));
   document.body.append(box);
 }

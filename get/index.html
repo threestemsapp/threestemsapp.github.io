@@ -7,7 +7,7 @@
 <meta name="description" content="Three Stems, the ikebana app for iPhone.">
 <link rel="canonical" href="https://threestemsapp.github.io/get/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Three Stems">
+<meta property="og:site_name" content="Three Stems"><meta property="og:locale" content="en_US">
 <meta property="og:title" content="Get Three Stems">
 <meta property="og:description" content="Three Stems, the ikebana app for iPhone.">
 <meta property="og:url" content="https://threestemsapp.github.io/get/">
@@ -29,12 +29,16 @@
   <img src="../images/rin-stern.webp" width="400" height="400" alt="Rin Sensei, stern" style="margin:0 auto">
 </div></main>
 <footer><div class="inner">
-<nav aria-label="More"><a href="../">Three Stems</a><a href="../guides/">Guides</a><a href="../support.html">Support</a><a href="../press.html">Press kit</a><a href="../privacy.html">Privacy</a><a href="https://www.instagram.com/threestems.app/">Instagram</a></nav>
+<nav aria-label="More"><a href="../">Three Stems</a><a href="../guides/">Guides</a><a href="../support.html">Support</a><a href="../press.html">Press kit</a><a href="../privacy.html">Privacy</a><a href="https://www.instagram.com/threestems.app/">Instagram</a><a href="../ja/" hreflang="ja" lang="ja">日本語</a></nav>
 <p>Three Stems is an independent app for ikebana (生け花), Japanese flower arranging. It is not affiliated with or endorsed by any ikebana school, and Rin Sensei is not a real person. The number shows how close an arrangement is to the app's own practice form. It does not measure beauty.</p>
 <p>The flowers, branches, bowls and vases are computer-generated images, not photographs.</p>
 <p>&copy; 2026 Takumi Yasuda. Apple, iPhone and App Store are trademarks of Apple Inc.</p>
 </div></footer>
 <script type="module">
+if (/^ja/.test(navigator.language)) {
+  document.documentElement.lang = "ja"; document.querySelector("h1").innerHTML = "花は三本。<br>先生は辛口。";
+  document.querySelector(".facts").textContent = "無料、広告なし。iOS 18以降のiPhone用です。";
+}
 // After analytics.js: the visit is on its way, and the campaign is on the button.
 const store = document.querySelector("a[data-store]");
 if (store && /iPhone|iPod/.test(navigator.userAgent) && location.hash !== "#seen") {
