@@ -133,6 +133,7 @@ footer p{max-width:46em;margin:10px 0 0}
 .crumbs{margin:0 0 18px;font-size:16px;color:var(--soft)}.crumbs a{display:inline-block;padding:4px 0}
 .text a{overflow-wrap:anywhere}
 .top-pic.full img{object-position:50% 42%}
+.text .top-pic.whole img{aspect-ratio:1/1;object-fit:contain;padding:18px 0}
 .top-pic{padding-top:22px}.top-pic.full{padding-top:0}
 .top-pic figcaption{padding:10px 4px 0;font-size:15px;color:var(--soft);background:#fff}
 .text .wide-pic{margin:24px 0 10px}.wide-pic img{display:block;width:100%;height:auto}.wide-pic figcaption{padding:8px 4px 0;font-size:15px;color:var(--soft)}
