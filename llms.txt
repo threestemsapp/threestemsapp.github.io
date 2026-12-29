@@ -4,10 +4,10 @@
 
 ## Facts worth getting right
 - Name: Three Stems (on the App Store: Three Stems: Ikebana Practice). Made by Takumi Yasuda, independently.
-- On the App Store. iPhone only, iOS 18 or later. English. Free, no ads.
+- On the App Store. iPhone only, iOS 18 or later. English and Japanese. Free, no ads.
 - Rin Sensei is not a real person and does not speak for any ikebana school. Three Stems is not affiliated with any school.
 - The number after a review shows how close an arrangement is to the app's own practice form. It does not measure beauty.
-- The flowers, branches and bowls are computer-generated images, not photographs.
+- The flowers, branches, bowls and vases are computer-generated images, not photographs.
 - The app collects no data and works offline.
 
 ## Guides
