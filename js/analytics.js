@@ -17,10 +17,13 @@
 //   app_<name>      no tag and no site, opened inside an app (app_instagram)
 //   automated       a program, not a person: the browser says so itself
 //   internal        from this site, in a new tab, first source not known
-//   reopened        an old tab loaded again
+//                   (a ct on the screen it was opened from is used instead)
+//   reopened        an old tab loaded again: not a new arrival, read it apart
 //   unknown         none of the above: address typed, a bookmark, or an app
 //                   or mail that does not say where the link was
 // It is kept for the tab, so later pages and presses carry the first source.
+// Files that no person opens as a screen (/ads.txt, /app-ads.txt, /wp-login.php:
+// they land on 404.html) are not counted at all.
 //
 // No cookies, no localStorage. A random id, the ct and the source live in
 // sessionStorage only, so they are gone when the tab is closed. Of the browser
@@ -63,7 +66,17 @@ function randomId() {
 }
 
 const params = new URLSearchParams(location.search);
-const pageCt = CT.test(params.get("ct") || "") ? params.get("ct") : "";
+// A link opened in a new tab starts an empty session. If the screen it was
+// opened from, on this site, had a ct in its address, that is the campaign.
+function openerCt() {
+  try {
+    if (sessionStorage.getItem("td.source")) return "";
+    const from = new URL(document.referrer);
+    const ct = from.origin === location.origin ? from.searchParams.get("ct") || "" : "";
+    return CT.test(ct) ? ct : "";
+  } catch (e) { return ""; }
+}
+const pageCt = CT.test(params.get("ct") || "") ? params.get("ct") : openerCt();
 
 // The campaign the visitor arrived with: this page's ct, else the first one
 // seen in this tab (a visitor who came to the top page with ?ct=x and then
@@ -105,7 +118,11 @@ class WebTelemetryDeck extends TelemetryDeck {
 const visitor = session("td.visitor", randomId);
 const td = new WebTelemetryDeck({ appID: APP_ID, clientUser: visitor, sessionID: visitor, testMode });
 
+// An address with a file ending other than .html is a program looking for a file.
+const notAScreen = /\.[a-z0-9]+$/i.test(pagePath()) && !/\.html?$/i.test(pagePath());
+
 function send(type, payload) {
+  if (notAScreen) return Promise.resolve();
   return td.signal(type, payload).catch(() => {});
 }
 
